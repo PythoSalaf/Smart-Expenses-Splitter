@@ -1,0 +1,13 @@
+{
+  "name": "smart-expense-splitter",
+  "version": "0.1.0",
+  "description": "Brownfield expense splitting app with seeded financial and algorithmic defects.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/expenses.test.js tests/balances.test.js tests/settlement.test.js",
+    "bench": "node benchmarks/run.js"
+  }
+}

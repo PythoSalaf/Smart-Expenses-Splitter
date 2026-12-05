@@ -1,0 +1,69 @@
+:root {
+  --bg: #f3f5f3;
+  --card: #ffffff;
+  --ink: #17231b;
+  --muted: #5d6b62;
+  --line: #e1e7e2;
+  --green: #14532d;
+  --green-soft: #e6f2ea;
+  --owed: #14532d;
+  --owes: #9a3412;
+  --owes-soft: #fdeee3;
+  --focus: #2563eb;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
+.wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+.top { background: var(--green); color: #fff; }
+.top-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 1.35rem; letter-spacing: -0.01em; }
+h2 { margin: 0 0 14px; font-size: 1.05rem; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 20px 0 48px; align-items: start; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.wide { grid-column: 1 / -1; }
+.row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.grow { flex: 1 1 160px; }
+.field { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; border: 0; padding: 0; min-width: 0; }
+.field > span, legend { font-size: 0.85rem; color: var(--muted); font-weight: 600; padding: 0; }
+input[type="text"], input[type="number"], select {
+  font: inherit; padding: 9px 10px; border: 1px solid #c4cec7; border-radius: 6px; background: #fff; color: var(--ink); width: 100%;
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.btn {
+  font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--green);
+  background: var(--green); color: #fff; cursor: pointer; margin-bottom: 12px;
+}
+.btn:hover { background: #0f4224; }
+.btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); margin: 0; padding: 6px 12px; }
+.btn-ghost:hover { background: rgba(255,255,255,.14); }
+.btn-small { padding: 3px 8px; margin: 0; font-size: .8rem; background: #fff; color: var(--owes); border-color: #d9b8a5; }
+.btn-small:hover { background: var(--owes-soft); }
+.btn-small[disabled] { color: #9aa6a0; border-color: var(--line); cursor: not-allowed; background: #fff; }
+.error { color: #b91c1c; margin: 0 0 12px; font-size: .9rem; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { display: inline-flex; align-items: center; gap: 8px; background: var(--green-soft); border-radius: 999px; padding: 4px 6px 4px 12px; font-weight: 600; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.checks label { display: inline-flex; gap: 6px; align-items: center; }
+.empty { border: 1px dashed #c4cec7; border-radius: 8px; padding: 20px; text-align: center; color: var(--muted); }
+.empty strong { display: block; color: var(--ink); margin-bottom: 2px; }
+.stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.stat { background: var(--green-soft); border-radius: 8px; padding: 10px 14px; min-width: 160px; }
+.stat b { display: block; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .82rem; color: var(--muted); }
+.stat.warn { background: var(--owes-soft); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .82rem; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; }
+.owed { color: var(--owed); font-weight: 600; }
+.owes { color: var(--owes); font-weight: 600; }
+.table-scroll { overflow-x: auto; }
+.transfers { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.transfers li { border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 6px; padding: 10px 12px; }
+.muted { color: var(--muted); font-size: .88rem; }
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+  .wide { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

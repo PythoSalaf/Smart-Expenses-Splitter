@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Expense Splitter</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <h1>Smart Expense Splitter</h1>
+      <div class="top-actions">
+        <button type="button" id="load-demo" class="btn btn-ghost">Load demo data</button>
+        <button type="button" id="reset" class="btn btn-ghost">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section class="card" aria-labelledby="members-title">
+      <h2 id="members-title">Group members</h2>
+      <form id="member-form" class="row" novalidate>
+        <label class="field grow">
+          <span>Name</span>
+          <input id="member-name" type="text" autocomplete="off" placeholder="e.g. Ada">
+        </label>
+        <button class="btn" type="submit">Add member</button>
+      </form>
+      <p id="member-error" class="error" role="alert" hidden></p>
+      <ul id="member-list" class="chips" aria-label="Members"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="expense-title">
+      <h2 id="expense-title">Add expense</h2>
+      <form id="expense-form" novalidate>
+        <label class="field">
+          <span>Description</span>
+          <input id="exp-desc" type="text" autocomplete="off" placeholder="e.g. Dinner at Yellow Chilli">
+        </label>
+        <div class="row">
+          <label class="field grow">
+            <span>Amount (₦)</span>
+            <input id="exp-amount" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00">
+          </label>
+          <label class="field grow">
+            <span>Paid by</span>
+            <select id="exp-payer"></select>
+          </label>
+        </div>
+        <fieldset class="field">
+          <legend>Shared between</legend>
+          <div id="exp-participants" class="checks"></div>
+        </fieldset>
+        <p id="expense-error" class="error" role="alert" hidden></p>
+        <button class="btn" type="submit">Add expense</button>
+      </form>
+    </section>
+
+    <section class="card wide" aria-labelledby="expenses-title">
+      <h2 id="expenses-title">Expenses</h2>
+      <div id="expense-list"></div>
+    </section>
+
+    <section class="card wide" aria-labelledby="balances-title">
+      <h2 id="balances-title">Balances</h2>
+      <div id="summary" class="stats"></div>
+      <div id="balance-table"></div>
+    </section>
+
+    <section class="card wide" aria-labelledby="settle-title">
+      <h2 id="settle-title">Settlement</h2>
+      <div id="settlement"></div>
+    </section>
+  </main>
+</body>
+<script type="module" src="/app.js"></script>
+</html>
